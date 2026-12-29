@@ -4,6 +4,78 @@ All notable changes to **Autoguard Anti-Detect Browser** are documented here.
 
 ---
 
+## [3.3.0] - 2026-12-23 — *Event-Driven License Enforcement*
+
+- [Added] Unified event-driven license enforcement on Windows, Linux and Android:
+  clients subscribe to a per-license Supabase Realtime channel, receive immediate
+  Broadcast and Postgres Changes wake-up signals, and re-run the strict tri-fold
+  check (HWID + key binding, `active` status, future expiry) on every signal,
+  app start, reconnect and expiry boundary.
+- [Changed] Revocation, suspension, expiry or a failed recheck now instantly sets
+  `is_locked`, purges the local license/session cache, cancels protected jobs and
+  sessions, locks the vault, restricts desktop API routes and replaces the
+  interface with the non-dismissable License gate; renewals unlock automatically.
+- [Changed] Android keeps the Realtime listener in a foreground service, guards
+  every screen, and closes active isolated browser processes; desktop adds a
+  revisioned sidecar watch channel for sub-second UI lockout.
+
+---
+
+## [3.2.0] - 2026-12-22 — *Anti-Detect Hardening, Strict License Gate & Cross-Platform*
+
+- [Added] WebGPU adapter spoofing and per-profile speech synthesis voices, plus
+  `prefers-reduced-motion` support and stricter browser-engine coherence across
+  all stealth surfaces.
+- [Added] Cross-platform releases: Android app with the same HWID-based license
+  gate and stealth surfaces, and a Linux `.deb` desktop package with the
+  obfuscated engine sidecar.
+- [Changed] Strict, cache-free license verification: every check queries Supabase
+  immediately and unlocks only when HWID + key binding, `active` status and a
+  future expiry all confirm; any failure locks the app and purges the local
+  license token.
+- [Changed] License wizard redesign with the "Starting AutoGuard..." boot splash,
+  single-line desktop buttons (stacked on mobile) and consistent `License`
+  spelling.
+- [Changed] Performance and security hardening: profile-list caching and atomic
+  saves, vault-safe encrypted backups, broader canvas uniqueness and
+  parallel proxy testing.
+
+---
+
+## [3.1.0] - 2026-12-08 — *Tauri Desktop Shell*
+- [Added] Rust + Tauri 2 Windows desktop shell with a React/TypeScript UI and
+  light/dark/system themes, command palette, toasts and native dialogs.
+- [Added] The existing Python engine ships as a frozen onedir sidecar. Tauri
+  starts it on loopback with a random bearer token and proxies all API calls,
+  so the webview never sees the port or token.
+- [Added] New `/api/desktop/*` API reads and writes the real `profiles/*.json`
+  records, preserving every fingerprint field, existing profile id, vault secret
+  and session directory. The old lossy dashboard store is not used.
+- [Added] Profile list/editor, proxy manager, cookie manager, warm-up/batch/CDP
+  attach, engine gallery, schedules, health, vault, Gmail login, synchronizer,
+  mobile profile creation, import/export/backup/restore and settings parity.
+- [Added] `packaging/build_sidecar.py`, `scripts/build-windows.ps1` and
+  `TAURI.md` build documentation.
+- [Kept] The Python source and the old CustomTkinter build remain in the repo
+  as a source fallback; the Tauri installer does not ship the Python GUI.
+- [Fixed] Cache cleanup and automatic maintenance from 3.0.1 are included
+  in the sidecar.
+
+---
+
+## [3.0.1] - 2026-12-08 — *Disk-Space Fix*
+- [Fixed] Profile cache cleanup now covers every engine: Chromium (media,
+  shader, shared-dictionary, component/model and crash caches) and WebKit.
+  Previously only a handful of Chromium folders were removed, so browser
+  sessions grew and were never reclaimed.
+- [Fixed] Cleanup now runs after every launch/session (not only warm-up), is
+  retried when Windows still holds a cache file open, and runs automatically
+  in the background while the app is open.
+- [Added] Orphaned profile session directories (no matching profile JSON) are
+  reclaimed; `autoguard cleanup --all --orphans` exposes this from the CLI.
+
+---
+
 ## [3.0.0] - 2026-09-15 - *Added Brand New Features.*
 - [Added] Bulk profile creation with custom templates and settings.
 - [Added] Bulk Mobile Profiles creation with custom templates and settings.

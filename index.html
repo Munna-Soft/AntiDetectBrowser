@@ -238,6 +238,20 @@
             transform: translateY(-2px);
             box-shadow: 0 6px 20px rgba(37, 211, 102, 0.5);
         }
+        .btn-buy {
+            background: linear-gradient(135deg, #F97316, #ea580c);
+            color: #fff;
+            box-shadow: 0 4px 14px rgba(249, 115, 22, 0.4);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .btn-buy:hover {
+            background: linear-gradient(135deg, #fb923c, #F97316);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(249, 115, 22, 0.5);
+        }
 
         /* ===== Theme Toggle ===== */
         .theme-toggle {
@@ -814,6 +828,22 @@
             gap: 8px;
         }
 
+        .features-grid code,
+        .tech-grid code,
+        .htw-list code {
+            font-family: "Cascadia Code", "Consolas", monospace;
+            font-size: 0.88em;
+            background: rgba(249, 115, 22, 0.12);
+            color: #F97316;
+            padding: 1px 6px;
+            border-radius: 6px;
+        }
+        body.light-theme .features-grid code,
+        body.light-theme .tech-grid code,
+        body.light-theme .htw-list code {
+            background: rgba(249, 115, 22, 0.1);
+            color: #c2410c;
+        }
         .htw-list li {
             color: #CBD5E1;
             font-size: 0.92rem;
@@ -1017,9 +1047,14 @@
 
         .pricing-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 30px;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 26px;
             align-items: stretch;
+        }
+        @media (max-width: 1100px) {
+            .pricing-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
         }
 
         .pricing-card {
@@ -1148,7 +1183,7 @@
             padding: 60px 40px;
             border-radius: 32px;
             border: 1px solid #2a2a2a;
-            max-width: 960px;
+            max-width: 1120px;
             margin: 0 auto;
         }
 
@@ -1168,8 +1203,8 @@
 
         .download-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 30px;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 24px;
         }
 
         .download-card {
@@ -1179,6 +1214,8 @@
             padding: 28px 24px 24px;
             text-align: center;
             transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
         }
 
         .download-card:hover {
@@ -1228,6 +1265,7 @@
             display: flex;
             flex-direction: column;
             gap: 10px;
+            margin-top: auto;
         }
 
         .download-card .dl-buttons .btn {
@@ -1574,7 +1612,7 @@
                 max-width: 100%;
             }
             .pricing-grid {
-                grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+                grid-template-columns: repeat(2, minmax(0, 1fr));
             }
             .htw-grid {
                 grid-template-columns: 1fr;
@@ -1727,6 +1765,573 @@
                 display: block;
             }
         }
+
+        /* ===== Why Unique Modal ===== */
+        .modal-open {
+            overflow: hidden;
+        }
+
+        .unique-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .unique-modal.is-open {
+            display: flex;
+        }
+
+        .unique-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(5, 7, 12, 0.78);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            animation: uniqueFadeIn 0.2s ease;
+        }
+
+        @keyframes uniqueFadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .unique-dialog {
+            position: relative;
+            width: 100%;
+            max-width: 980px;
+            max-height: calc(100vh - 48px);
+            display: flex;
+            flex-direction: column;
+            background: #0F172A;
+            border: 1px solid #2a2a2a;
+            border-radius: 24px;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.75);
+            overflow: hidden;
+            animation: uniqueSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes uniqueSlideUp {
+            from { opacity: 0; transform: translateY(24px) scale(0.97); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .unique-header {
+            position: relative;
+            padding: 26px 28px 0;
+            background: radial-gradient(ellipse at 20% 0%, rgba(249, 115, 22, 0.16), transparent 60%),
+                        radial-gradient(ellipse at 90% 10%, rgba(34, 211, 238, 0.12), transparent 55%);
+            border-bottom: 1px solid #2a2a2a;
+            flex-shrink: 0;
+        }
+
+        .unique-header-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .unique-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            color: #F97316;
+            margin-bottom: 10px;
+        }
+
+        .unique-eyebrow::before {
+            content: "";
+            width: 22px;
+            height: 1.5px;
+            background: #F97316;
+            border-radius: 2px;
+        }
+
+        .unique-header h2 {
+            font-size: 1.75rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            line-height: 1.2;
+        }
+
+        .unique-header h2 span {
+            background: linear-gradient(135deg, #F97316, #22D3EE);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .unique-header p {
+            color: #CBD5E1;
+            font-size: 0.95rem;
+            margin-top: 6px;
+            max-width: 640px;
+        }
+
+        .unique-close {
+            flex-shrink: 0;
+            width: 38px;
+            height: 38px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            border: 1px solid #3a3a3a;
+            background: #1a1a2a;
+            color: #F8FAFC;
+            font-size: 1rem;
+            line-height: 1;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .unique-close:hover {
+            border-color: #F97316;
+            color: #F97316;
+            transform: rotate(90deg);
+        }
+
+        .unique-tabs {
+            display: flex;
+            gap: 6px;
+            margin-top: 20px;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .unique-tabs::-webkit-scrollbar {
+            display: none;
+        }
+
+        .unique-tab {
+            position: relative;
+            flex-shrink: 0;
+            padding: 11px 18px;
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid transparent;
+            color: #94A3B8;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: color 0.2s, border-color 0.2s;
+            white-space: nowrap;
+        }
+
+        .unique-tab:hover {
+            color: #F8FAFC;
+        }
+
+        .unique-tab.active {
+            color: #F97316;
+            border-bottom-color: #F97316;
+        }
+
+        .unique-tab .unique-tab-sub {
+            display: none;
+        }
+
+        .unique-body {
+            padding: 26px 28px 30px;
+            overflow-y: auto;
+            flex: 1;
+            scrollbar-width: thin;
+            scrollbar-color: #F97316 #1a1a2a;
+        }
+
+        .unique-body::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .unique-body::-webkit-scrollbar-track {
+            background: #1a1a2a;
+        }
+
+        .unique-body::-webkit-scrollbar-thumb {
+            background: #F97316;
+            border-radius: 10px;
+        }
+
+        .unique-panel {
+            display: none;
+            animation: uniquePanelIn 0.25s ease;
+        }
+
+        .unique-panel.active {
+            display: block;
+        }
+
+        @keyframes uniquePanelIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .unique-panel-lead {
+            color: #CBD5E1;
+            font-size: 0.95rem;
+            margin-bottom: 22px;
+            line-height: 1.65;
+        }
+
+        .unique-panel-lead strong {
+            color: #F8FAFC;
+        }
+
+        .unique-card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+        }
+
+        .unique-card {
+            background: #1a1a2a;
+            border: 1px solid #2a2a2a;
+            border-radius: 16px;
+            padding: 20px;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .unique-card:hover {
+            transform: translateY(-4px);
+            border-color: #F9731666;
+        }
+
+        .unique-card-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: rgba(249, 115, 22, 0.12);
+            border: 1px solid rgba(249, 115, 22, 0.25);
+            font-size: 1.25rem;
+            margin-bottom: 12px;
+        }
+
+        .unique-card h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .unique-card p {
+            color: #CBD5E1;
+            font-size: 0.88rem;
+            line-height: 1.6;
+        }
+
+        .unique-table-wrap {
+            overflow-x: auto;
+            margin: 18px 0 8px;
+            border: 1px solid #2a2a2a;
+            border-radius: 14px;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .unique-table {
+            width: 100%;
+            min-width: 640px;
+            border-collapse: collapse;
+            font-size: 0.86rem;
+        }
+
+        .unique-table th,
+        .unique-table td {
+            padding: 12px 16px;
+            text-align: left;
+            border-bottom: 1px solid #2a2a2a;
+        }
+
+        .unique-table th {
+            background: #141c2e;
+            color: #94A3B8;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.7px;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .unique-table th:first-child {
+            color: #F8FAFC;
+        }
+
+        .unique-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .unique-table tbody tr:hover {
+            background: rgba(249, 115, 22, 0.05);
+        }
+
+        .unique-table td:first-child {
+            font-weight: 600;
+            color: #F8FAFC;
+        }
+
+        .unique-yes {
+            color: #22D3EE;
+            font-weight: 700;
+        }
+
+        .unique-no {
+            color: #64748B;
+        }
+
+        .unique-partial {
+            color: #F97316;
+            font-weight: 600;
+        }
+
+        .unique-table .unique-us {
+            background: rgba(249, 115, 22, 0.09);
+            color: #F97316;
+            font-weight: 700;
+        }
+
+        .unique-table th.unique-us {
+            color: #F97316;
+            background: rgba(249, 115, 22, 0.14);
+        }
+
+        .unique-subhead {
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin: 26px 0 4px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .unique-list {
+            list-style: none;
+            margin-top: 12px;
+            display: grid;
+            gap: 10px;
+        }
+
+        .unique-list li {
+            position: relative;
+            padding-left: 26px;
+            color: #CBD5E1;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .unique-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            top: 0;
+            color: #F97316;
+            font-weight: 700;
+        }
+
+        .unique-list li strong {
+            color: #F8FAFC;
+        }
+
+        .unique-note {
+            margin-top: 22px;
+            padding: 14px 16px;
+            border-radius: 12px;
+            background: rgba(249, 115, 22, 0.08);
+            border: 1px solid rgba(249, 115, 22, 0.25);
+            color: #CBD5E1;
+            font-size: 0.82rem;
+            line-height: 1.6;
+        }
+
+        .unique-note strong {
+            color: #F97316;
+        }
+
+        .unique-cta {
+            margin-top: 24px;
+            padding-top: 22px;
+            border-top: 1px solid #2a2a2a;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+        }
+
+        .unique-cta p {
+            color: #CBD5E1;
+            font-size: 0.9rem;
+        }
+
+        .unique-cta-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .unique-cta-buttons .btn {
+            padding: 11px 24px;
+            font-size: 0.92rem;
+        }
+
+        body.light-theme .unique-dialog {
+            background: #ffffff;
+            border-color: #ddd;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.25);
+        }
+
+        body.light-theme .unique-header {
+            border-bottom-color: #ddd;
+            background: radial-gradient(ellipse at 20% 0%, rgba(249, 115, 22, 0.1), transparent 60%),
+                        radial-gradient(ellipse at 90% 10%, rgba(14, 165, 233, 0.08), transparent 55%);
+        }
+
+        body.light-theme .unique-header p,
+        body.light-theme .unique-panel-lead,
+        body.light-theme .unique-card p,
+        body.light-theme .unique-list li,
+        body.light-theme .unique-note,
+        body.light-theme .unique-cta p {
+            color: #333;
+        }
+
+        body.light-theme .unique-panel-lead strong,
+        body.light-theme .unique-list li strong,
+        body.light-theme .unique-table td:first-child,
+        body.light-theme .unique-table th:first-child {
+            color: #111;
+        }
+
+        body.light-theme .unique-close {
+            background: #f5f5f5;
+            border-color: #ccc;
+            color: #111;
+        }
+
+        body.light-theme .unique-tab {
+            color: #666;
+        }
+
+        body.light-theme .unique-tab:hover {
+            color: #111;
+        }
+
+        body.light-theme .unique-tab.active {
+            color: #EA580C;
+            border-bottom-color: #EA580C;
+        }
+
+        body.light-theme .unique-body {
+            scrollbar-color: #F97316 #e0e0e0;
+        }
+
+        body.light-theme .unique-body::-webkit-scrollbar-track {
+            background: #e0e0e0;
+        }
+
+        body.light-theme .unique-card {
+            background: #f9f9f9;
+            border-color: #ddd;
+        }
+
+        body.light-theme .unique-table-wrap {
+            border-color: #ddd;
+        }
+
+        body.light-theme .unique-table th,
+        body.light-theme .unique-table td {
+            border-bottom-color: #eee;
+        }
+
+        body.light-theme .unique-table th {
+            background: #f7f7f7;
+            color: #666;
+        }
+
+        body.light-theme .unique-table tbody tr:hover {
+            background: #f9f9f9;
+        }
+
+        body.light-theme .unique-table .unique-us {
+            background: rgba(249, 115, 22, 0.07);
+            color: #EA580C;
+        }
+
+        body.light-theme .unique-table th.unique-us {
+            background: rgba(249, 115, 22, 0.12);
+            color: #EA580C;
+        }
+
+        body.light-theme .unique-yes {
+            color: #0E7490;
+        }
+
+        body.light-theme .unique-no {
+            color: #94A3B8;
+        }
+
+        body.light-theme .unique-cta {
+            border-top-color: #ddd;
+        }
+
+        @media (max-width: 640px) {
+            .unique-modal {
+                padding: 12px;
+            }
+
+            .unique-dialog {
+                max-height: calc(100vh - 24px);
+                border-radius: 18px;
+            }
+
+            .unique-header {
+                padding: 20px 18px 0;
+            }
+
+            .unique-header h2 {
+                font-size: 1.35rem;
+            }
+
+            .unique-header p {
+                font-size: 0.86rem;
+            }
+
+            .unique-tab {
+                padding: 10px 13px;
+                font-size: 0.84rem;
+            }
+
+            .unique-body {
+                padding: 20px 18px 24px;
+            }
+
+            .unique-card-grid {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+
+            .unique-cta {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .unique-cta-buttons {
+                width: 100%;
+            }
+
+            .unique-cta-buttons .btn {
+                flex: 1;
+                text-align: center;
+            }
+        }
     </style>
 </head>
 <body>
@@ -1746,6 +2351,7 @@
                 <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">
                     <span class="toggle-icon">🌙</span>
                 </button>
+                <button type="button" class="btn btn-outline btn-sm" data-unique-open>✨ Whst is AutoGuard</button>
                 <a href="#download" class="btn btn-primary btn-sm">Download</a>
             </div>
         </div>
@@ -1755,14 +2361,14 @@
     <section class="hero">
         <div class="container hero-container">
             <div class="hero-content">
-                <span class="badge">🚀 Production Ready v3.0.0</span>
+                <span class="badge">🚀 Production Ready v3.3.0</span>
                 <h1>Self-Hosted Advanced <span>Anti‑Detect Browser</span> for Multi-Accounts Management</h1>
                 <p class="hero-sub">
                     Manage multiple platform accounts safely with AutoGuard. Built‑in fingerprint protection, proxy management, auto gmail login automation, synchronizer — all locally stored.
                 </p>
                 <div class="hero-buttons">
                     <a href="#download" class="btn btn-primary btn-lg">Download Now</a>
-                    <a href="#features" class="btn btn-outline btn-lg">Explore Features</a>
+                    <button type="button" class="btn btn-outline btn-lg" data-unique-open>✨ AutoGuard is Unique?</button>
                 </div>
                 <div class="hero-meta">
                     <span>🛡️ Fingerprint protection</span>
@@ -1795,38 +2401,38 @@
         <div class="container">
             <div class="section-header">
                 <h2>Why AutoGuard?</h2>
-                <p>Built for scale, priced for teams — manage thousands of accounts with ease.</p>
+                <p>One self-hosted workspace for every browser identity — profiles, proxies, cookies, warm-up and automation in a single local app.</p>
             </div>
             <div class="features-grid">
                 <div class="feature-card">
                     <div class="feature-icon">⚡</div>
-                    <h3>Unlimited Profiles</h3>
-                    <p>Create and manage unlimited browser profiles with automation upto 10k without additional costs. No arbitrary limits on accounts or sessions.</p>
+                    <h3>Unlimited Coherent Profiles</h3>
+                    <p>Create as many profiles as you need — one at a time or in bulk. Each profile gets its own seed, device model, locale and timezone that all agree with each other, so a profile never looks like a patchwork of random values.</p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon">🛡️</div>
-                    <h3>Advanced Fingerprint Protection</h3>
-                    <p>Every profile gets a unique digital fingerprint — Useragent, WebGL, TLS/JA3/JA4 fingerprint. Undetectable by anti‑fraud systems.</p>
+                    <h3>Layered Fingerprint Protection</h3>
+                    <p>100+ surfaces are shaped per profile: User-Agent and Client Hints, Canvas, WebGL, Audio, WebGPU, fonts, speech voices, WebRTC, timezone and more. Patched functions still report native <code>toString()</code>, and every value stays stable across launches.</p>
                 </div>
                 <div class="feature-card">
-                    <div class="feature-icon">🔒</div>
-                    <h3>Built‑in Proxy Manager</h3>
-                    <p>Integrated proxy management with support for HTTP, HTTPS, SOCKS5. Quick Test and assign proxies or casecading deletion to profiles with one click.</p>
+                    <div class="feature-icon">🌐</div>
+                    <h3>Proxy Manager with Real Testing</h3>
+                    <p>Import lists in any common format, test each proxy with an authenticated CONNECT / SOCKS5 probe, then bind them to profiles. HTTP, HTTPS and SOCKS5 are supported, SOCKS5 resolves DNS remotely, and deleting a proxy unlinks it from every profile it was bound to.</p>
                 </div>
                 <div class="feature-card">
-                    <div class="feature-icon">💾</div>
-                    <h3>Local Data Storage</h3>
-                    <p>All profiles stored locally on your machine. Complete data privacy. No vendor lock‑in — control your own data.</p>
+                    <div class="feature-icon">🔐</div>
+                    <h3>Local, Encrypted, Self-Hosted</h3>
+                    <p>Profiles, cookies and proxy passwords never leave your machine. Secrets are encrypted at rest with AES-256, and the optional Vault adds a master password on top. No cloud account, no vendor lock-in.</p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon">🤖</div>
-                    <h3>Automation Ready</h3>
-                    <p>Run automation scripts with ease, including Gmail login automation, cookie management, and profile synchronization.</p>
+                    <h3>Automation &amp; Warm-up</h3>
+                    <p>Auto Gmail / Facebook login assist, a profile Synchronizer, cookie import/export, and an Account Warm-up that ages new profiles with human-paced browsing — on a schedule, in batch, with presets for the vertical you work in.</p>
                 </div>
                 <div class="feature-card">
-                    <div class="feature-icon">📋</div>
-                    <h3>Batch Profile Management</h3>
-                    <p>Create, edit, and delete thousands of profiles in bulk. Import/export settings and bulk operations with ease.</p>
+                    <div class="feature-icon">🧪</div>
+                    <h3>Built-in Health &amp; Probes</h3>
+                    <p>Run Trust, TLS/JA3, DNS-leak and Proxy/WebRTC probes against any profile, check coherence scores, detect fingerprint collisions between profiles and grade your identities before a site does.</p>
                 </div>
             </div>
         </div>
@@ -1837,38 +2443,38 @@
         <div class="container">
             <div class="section-header">
                 <h2>Built with Industry‑Leading Tech</h2>
-                <p>Under the hood, we combine the best commercial tools for reliable performance.</p>
+                <p>Under the hood, AutoGuard combines a stealth engine, a self-hosted control layer and per-profile isolation so each identity behaves like its own machine.</p>
             </div>
             <div class="tech-grid">
                 <div class="tech-item">
                     <span class="tech-emoji">🌐</span>
-                    <h4>Browser Engine</h4>
-                    <p>Built on the latest stealth Browser Engine, ensuring full compatibility with all modern web apps.</p>
+                    <h4>Four Browser Engines</h4>
+                    <p>CloakBrowser (patched Chromium), Playwright Chromium and Safari/WebKit — pick the engine that matches the identity you need. On Android, each profile runs on the device's own Chromium WebView.</p>
                 </div>
                 <div class="tech-item">
                     <span class="tech-emoji">🧬</span>
-                    <h4>Real‑time Fingerprint Generation</h4>
-                    <p>Creates unique browser fingerprints on‑the‑fly, including Useragent, WebGL, fonts, and Device mac address.</p>
+                    <h4>Coherent Fingerprint Generator</h4>
+                    <p>Each profile is generated from a seed: OS, device model, GPU, fonts, screen size, CPU cores, RAM, locale and timezone are drawn together, so every surface describes the same real machine.</p>
                 </div>
                 <div class="tech-item">
-                    <span class="tech-emoji">🔄</span>
-                    <h4>Proxy Rotation Engine</h4>
-                    <p>Automatically rotates proxies per profile or per session, with support for all major proxy protocols.</p>
+                    <span class="tech-emoji">🎯</span>
+                    <h4>Deep Stealth Layer</h4>
+                    <p>Canvas, WebGL and WebGPU noise, audio context, ClientRects, font probing, speech synthesis voices, <code>prefers-reduced-motion</code>, permissions and WebRTC — injected before any page script runs.</p>
                 </div>
                 <div class="tech-item">
                     <span class="tech-emoji">🔐</span>
                     <h4>Encrypted Local Storage</h4>
-                    <p>All profile data is encrypted locally using AES‑256, with No vendor lock‑in — control your own data.</p>
+                    <p>Profile data lives on your disk. Secrets (proxy passwords, login data) are encrypted at rest with AES-256, and the Secret Vault adds a master-password gate.</p>
                 </div>
                 <div class="tech-item">
-                    <span class="tech-emoji">⚙️</span>
-                    <h4>Automation API</h4>
-                    <p>Full REST API and WebDriver support for seamless integration with your existing automation pipelines.</p>
+                    <span class="tech-emoji">🛰️</span>
+                    <h4>Proxy &amp; DNS Isolation</h4>
+                    <p>HTTP, HTTPS and authenticated SOCKS5 with remote DNS, per-profile routing and a loopback forwarder — so the exit IP, the locale and the timezone all tell the same story.</p>
                 </div>
                 <div class="tech-item">
                     <span class="tech-emoji">🖥️</span>
                     <h4>Cross‑Platform</h4>
-                    <p>Native performance on Windows, macOS, and Linux destro— all with the same feature set.</p>
+                    <p>Windows, Linux (.deb) and Android APK — the same profiles, proxy manager, warm-up, automation and probes, with a dark/light theme and obfuscated release builds.</p>
                 </div>
             </div>
         </div>
@@ -1911,14 +2517,15 @@
         <div class="container">
             <div class="section-header">
                 <h2>Fingerprint Protection Guide</h2>
-                <p>Understand how AutoGuard keeps your profiles undetectable — so you can pick the right settings.</p>
+                <p>Understand how AutoGuard keeps each profile looking like one real machine — and pick the right settings for your target sites.</p>
             </div>
 
             <div class="htw-intro">
                 <p>
-                    Every browser profile in AutoGuard gets a <strong>unique digital fingerprint</strong>.
-                    The system randomizes over <strong>100+ parameters</strong> including Useragent, WebGL, Canvas, Fonts, Audio context, Screen resolution, and Hardware concurrency.
-                    Below is a breakdown of the fingerprinting layers — <strong>all fully configurable</strong> per profile.
+                    A site does not check one value — it <strong>cross-checks dozens of them</strong>. If the User-Agent says Windows 11
+                    but the fonts are Linux, or the timezone says Tokyo while the proxy exits in Berlin, the profile is flagged.
+                    AutoGuard generates every layer from a single seed so <strong>all surfaces describe the same real machine</strong>,
+                    keeps them stable between launches, and lets you override any layer per profile.
                 </p>
             </div>
 
@@ -1928,32 +2535,32 @@
                     <div class="htw-card-head">
                         <span class="htw-emoji">🎨</span>
                         <div>
-                            <h3>Canvas & WebGL Fingerprinting</h3>
-                            <p>Prevents image‑based tracking by injecting subtle noise into canvas and WebGL renders.</p>
+                            <h3>Canvas, WebGL &amp; WebGPU</h3>
+                            <p>The rendering surfaces are the most common fingerprinting vector — and the easiest to get wrong.</p>
                         </div>
                     </div>
                     <ul class="htw-list">
-                        <li><span class="htw-model">Canvas Noise</span> 4 levels of randomization · preserves image quality</li>
-                        <li><span class="htw-model">WebGL Vendor</span> Spoofs GPU vendor, renderer, and driver info</li>
-                        <li><span class="htw-model">WebGL Parameters</span> Alters max texture size, shader precision, and more</li>
-                        <li><span class="htw-model">Canvas Bloat</span> Adds extra pixels to canvas output (undetectable)</li>
+                        <li><span class="htw-model">Canvas</span> Seeded per-profile noise, or block / real mode — the same profile renders identically every launch, different profiles never collide</li>
+                        <li><span class="htw-model">WebGL</span> Vendor, renderer and limits match the device's real GPU (Adreno, Mali, Xclipse, GeForce, Apple M‑series)</li>
+                        <li><span class="htw-model">WebGPU</span> Adapter info, limits and feature list follow the same GPU instead of leaking the host's or SwiftShader's</li>
+                        <li><span class="htw-model">ClientRects</span> Seeded sub-pixel noise so layout-based fingerprinting cannot match the host machine</li>
                     </ul>
                 </div>
 
                 <!-- Layer 2 -->
                 <div class="htw-card">
                     <div class="htw-card-head">
-                        <span class="htw-emoji">🔤</span>
+                        <span class="htw-emoji">🌍</span>
                         <div>
-                            <h3>Font & System Fingerprinting</h3>
-                            <p>Controls which fonts and system metrics are exposed to websites.</p>
+                            <h3>Locale, Timezone &amp; Fonts</h3>
+                            <p>Geo and language checks are the first thing fraud systems compare with the proxy's exit country.</p>
                         </div>
                     </div>
                     <ul class="htw-list">
-                        <li><span class="htw-model">Font List</span> Randomizes installed font list per profile</li>
-                        <li><span class="htw-model">System Fonts</span> Spoofs system font fallbacks and metrics</li>
-                        <li><span class="htw-model">Screen Resolution</span> Customizable width, height, and color depth</li>
-                        <li><span class="htw-model">Timezone & Locale</span> Spoofs timezone, language, and region settings</li>
+                        <li><span class="htw-model">Locale</span> <code>navigator.languages</code>, <code>Intl</code> defaults and date formatting follow the profile's country</li>
+                        <li><span class="htw-model">Timezone</span> <code>Intl</code>, <code>Date</code> getters, <code>toString()</code> and DST offsets all follow the profile's timezone</li>
+                        <li><span class="htw-model">Fonts</span> The OS's real font set (Windows 11, macOS, Ubuntu, Android…) plus country-aware Noto additions — font probing answers consistently</li>
+                        <li><span class="htw-model">Speech voices</span> Per-profile speech synthesis voices matching the locale</li>
                     </ul>
                 </div>
 
@@ -1962,14 +2569,15 @@
                     <div class="htw-card-head">
                         <span class="htw-emoji">🎧</span>
                         <div>
-                            <h3>Audio & Media Fingerprinting</h3>
-                            <p>Prevents audio‑based tracking by altering audio context output and media device lists.</p>
+                            <h3>Audio &amp; Media</h3>
+                            <p>Media surfaces describe the profile's device, not the host — so a phone profile does not expose a desktop.</p>
                         </div>
                     </div>
                     <ul class="htw-list">
-                        <li><span class="htw-model">Audio Context</span> Adds frequency distortion to audio fingerprint</li>
-                        <li><span class="htw-model">Media Devices</span> Spoofs camera, microphone, and speaker lists</li>
-                        <li><span class="htw-model">Codec Support</span> Randomizes supported audio/video codecs</li>
+                        <li><span class="htw-model">Audio</span> Seeded noise on <code>AudioBuffer</code> and <code>AnalyserNode</code>, or real mode</li>
+                        <li><span class="htw-model">Media devices</span> Stable camera / microphone counts and device IDs per profile</li>
+                        <li><span class="htw-model">Permissions</span> <code>permissions.query</code> agrees with <code>Notification.permission</code></li>
+                        <li><span class="htw-model">Reduced motion</span> <code>prefers-reduced-motion</code> follows the profile setting</li>
                     </ul>
                 </div>
 
@@ -1978,15 +2586,15 @@
                     <div class="htw-card-head">
                         <span class="htw-emoji">💻</span>
                         <div>
-                            <h3>Hardware & Browser Fingerprinting</h3>
-                            <p>Controls the hardware and browser‑level parameters that websites inspect.</p>
+                            <h3>Hardware, Browser &amp; Network</h3>
+                            <p>The values sites read first — all drawn from one device archetype so nothing contradicts anything else.</p>
                         </div>
                     </div>
                     <ul class="htw-list">
-                        <li><span class="htw-model">User Agent</span> Full UA spoofing with version randomization</li>
-                        <li><span class="htw-model">Hardware Concurrency</span> Spoofs CPU core count and memory</li>
-                        <li><span class="htw-model">Platform & OS</span> Spoofs operating system and platform</li>
-                        <li><span class="htw-model">WebRTC</span> Prevents IP leaks through WebRTC</li>
+                        <li><span class="htw-model">User-Agent</span> Modern UA plus <code>navigator.userAgentData</code> and the Client Hints platform version — consistent with the OS and browser identity</li>
+                        <li><span class="htw-model">Hardware</span> CPU cores, device memory, screen size, pixel ratio and platform match the chosen device</li>
+                        <li><span class="htw-model">WebRTC</span> Relay-only or disabled so the real IP cannot leak through ICE candidates; camera &amp; mic follow the mode</li>
+                        <li><span class="htw-model">Network &amp; Geo</span> Coherent connection type, battery and geolocation behaviour</li>
                     </ul>
                 </div>
             </div>
@@ -1996,7 +2604,7 @@
                 <span class="htw-auto-icon">✨</span>
                 <div>
                     <h4>Not sure which settings to use?</h4>
-                    <p>Leave the profile on <strong>Auto (Balanced)</strong> — AutoGuard automatically selects the optimal fingerprint parameters for your target websites and proxies.</p>
+                    <p>Keep the profile's defaults — AutoGuard generates every field from one coherent seed and shows a live <strong>coherence score</strong>. If a probe finds a mismatch, the Trust and TLS/DNS/Proxy probes in the Health &amp; Vault screens tell you exactly which surface to adjust.</p>
                 </div>
             </div>
         </div>
@@ -2007,7 +2615,7 @@
         <div class="container">
             <div class="section-header">
                 <h2>AutoGuard vs Competitors</h2>
-                <p>See why AutoGuard is the smartest choice for professional multi‑account management.</p>
+                <p>See why AutoGuard is the smartest choice for professional multi-account management.</p>
             </div>
             <div class="comparison-wrapper">
                 <table class="comparison-table">
@@ -2023,80 +2631,73 @@
                     <tbody>
                         <tr>
                             <td class="feature-name">Unlimited Profiles</td>
-                            <td class="highlight-cell"><span class="check-mark">✓</span> up to 10k (Mobile, Desktop)</td>
+                            <td class="highlight-cell"><span class="check-mark">✓</span> Unlimited (Desktop, Android)</td>
                             <td>100–1,000</td>
                             <td>100–1,000</td>
                             <td>10–200</td>
                         </tr>
                         <tr>
                             <td class="feature-name">Fingerprint Protection</td>
-                            <td class="highlight-cell"><span class="check-mark">✓</span> 100+ parameters</td>
+                            <td class="highlight-cell"><span class="check-mark">✓</span> 100+ surfaces, coherent per seed</td>
                             <td><span class="check-mark">✓</span></td>
                             <td><span class="check-mark">✓</span></td>
                             <td><span class="check-mark">✓</span></td>
                         </tr>
                         <tr>
-                            <td class="feature-name">Proxy Managements</td>
-                            <td class="highlight-cell"><span class="check-mark">✓</span> HTTP, HTTPS, SOCKS5</td>
-                            <td><span class="check-mark">✓</span></td>
-                            <td><span class="check-mark">✓</span></td>
-                            <td><span class="check-mark">✓</span></td>
+                            <td class="feature-name">Browser Engines</td>
+                            <td class="highlight-cell"><span class="check-mark">✓</span> CloakBrowser, Playwright, WebKit</td>
+                            <td>Chromium</td>
+                            <td>Chromium</td>
+                            <td>Chromium</td>
                         </tr>
                         <tr>
-                            <td class="feature-name">Batch Profile Management</td>
-                            <td class="highlight-cell"><span class="check-mark">✓</span> Bulk Operations</td>
+                            <td class="feature-name">Bulk Operations</td>
+                            <td class="highlight-cell"><span class="check-mark">✓</span> Self-hosted bulk create &amp; one-click proxy binding</td>
                             <td><span class="cross-mark">✗</span></td>
                             <td><span class="check-mark">✓</span> Limited</td>
                             <td><span class="check-mark">✓</span> Limited</td>
                         </tr>
                         <tr>
                             <td class="feature-name">Local Data Storage</td>
-                            <td class="highlight-cell"><span class="check-mark">✓</span> AES‑256 encrypted</td>
+                            <td class="highlight-cell"><span class="check-mark">✓</span> AES‑256 encrypted, self-hosted</td>
                             <td><span class="cross-mark">✗</span> Cloud‑dependent</td>
                             <td><span class="check-mark">✓</span></td>
                             <td><span class="cross-mark">✗</span> Cloud‑dependent</td>
                         </tr>
                         <tr>
-                            <td class="feature-name">Login Automation & Synchronizer</td>
-                            <td class="highlight-cell"><span class="check-mark">✓</span> Gmail, Synchronizer</td>
-                            <td><span class="check-mark">✓</span></td>
-                            <td><span class="check-mark">✓</span></td>
-                            <td><span class="check-mark">✓</span></td>
+                            <td class="feature-name">Automation &amp; Synchronizer</td>
+                            <td class="highlight-cell"><span class="check-mark">✓</span> Login assist, Warm-up</td>
+                            <td><span class="cross-mark">✗</span> No warm-up</td>
+                            <td><span class="check-mark">✓</span> Basic</td>
+                            <td><span class="check-mark">✓</span> Basic</td>
                         </tr>
                         <tr>
-                            <td class="feature-name">Cross‑Platform (Windows/macOS/Linux)</td>
-                            <td class="highlight-cell"><span class="check-mark">✓</span> All Platforms</td>
+                            <td class="feature-name">Health &amp; Probes</td>
+                            <td class="highlight-cell"><span class="check-mark">✓</span> Trust, TLS/JA3, DNS, Proxy/WebRTC</td>
+                            <td>Basic</td>
+                            <td>Basic</td>
+                            <td>Basic</td>
+                        </tr>
+                        <tr>
+                            <td class="feature-name">Cross‑Platform</td>
+                            <td class="highlight-cell"><span class="check-mark">✓</span> Windows, Linux, Android</td>
                             <td><span class="check-mark">✓</span></td>
                             <td><span class="check-mark">✓</span></td>
                             <td><span class="check-mark">✓</span></td>
                         </tr>
                         <tr>
                             <td class="feature-name">One‑time Payment Option</td>
-                            <td class="highlight-cell"><span class="check-mark">✓</span> Monthly, Semi, Yearly</td>
+                            <td class="highlight-cell"><span class="check-mark">✓</span> One‑time payment, no subscription</td>
                             <td><span class="cross-mark">✗</span> Subscription only</td>
                             <td><span class="cross-mark">✗</span> Subscription only</td>
                             <td><span class="cross-mark">✗</span> Subscription only</td>
                         </tr>
                         <tr>
-                            <td class="feature-name">Starter Plan (Monthly)</td>
-                            <td class="highlight-cell"><strong>$28</strong></td>
-                            <td>$1149</td>
-                            <td>$900</td>
-                            <td>$1090</td>
-                        </tr>
-                        <tr>
-                            <td class="feature-name">Professional Plan (Semi)</td>
-                            <td class="highlight-cell"><strong>$164</strong></td>
-                            <td>$6900</td>
-                            <td>$5400</td>
-                            <td>$2960</td>
-                        </tr>
-                        <tr>
-                            <td class="feature-name">Enterprice Plan (Yearly)</td>
-                            <td class="highlight-cell"><strong>$320</strong></td>
-                            <td>$13800</td>
-                            <td>$10800</td>
-                            <td>$10500</td>
+                            <td class="feature-name">Trial Package (7 Days)</td>
+                            <td class="highlight-cell"><strong>$0</strong></td>
+                            <td>$0</td>
+                            <td>$0 (3 days)</td>
+                            <td>$0 (2 days)</td>
                         </tr>
                     </tbody>
                 </table>
@@ -2120,83 +2721,152 @@
                     <div class="currency-toggle-wrapper">
                         <span class="currency-label" id="labelUSDT">USDT</span>
                         <label class="switch">
-                            <input type="checkbox" id="currencyToggle" checked>
+                            <input type="checkbox" id="currencyToggle">
                             <span class="slider round"></span>
                         </label>
                         <span class="currency-label" id="labelBDT">BDT</span>
-                        <span class="rate-hint" id="rateHint">(1 USDT = 125 ৳)</span>
+                        <span class="rate-hint" id="rateHint">(1 USDT = 135 ৳)</span>
                     </div>
                 </div>
             </div>
             <div class="pricing-grid">
 
-                <!-- Starter -->
-                <div class="pricing-card" data-plan="starter">
-                    <div class="package-icon">🌟</div>
-                    <h3>Starter</h3>
-                    <p class="package-sub">For individuals & small creator</p>
-                    <div class="price" data-bdt="3500">
-                        <span class="price-number">3500</span> <span class="price-currency">৳</span>
+                <!-- Trial -->
+                <div class="pricing-card" data-plan="trial" data-name="Trial Package" data-days="7" data-price="0">
+                    <div class="package-icon">🎁</div>
+                    <h3>Trial Package</h3>
+                    <p class="package-sub">Try every feature free for a week</p>
+                    <div class="price" data-usd="0">
+                        <span class="price-number">0</span> <span class="price-currency">USDT</span>
                     </div>
-                    <p class="price-note">One‑time payment</p>
+                    <p class="price-note">Free · 7 Days validity</p>
                     <div class="divider"></div>
                     <ul class="features-list">
-                        <li><span class="check">✔</span> 1 Month Validity</li>
+                        <li><span class="check">✔</span> 7 Days Validity</li>
                         <li><span class="check">✔</span> Unlimited Browser Profiles</li>
                         <li><span class="check">✔</span> Full Automation Support</li>
                         <li><span class="check">✔</span> Fingerprint Protection</li>
                         <li><span class="check">✔</span> Proxy Manager</li>
                     </ul>
-                    <a href="#" target="_blank" class="btn btn-whatsapp wa-link">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-                        Contact on WhatsApp
+                    <a href="https://t.me/MasterMindLicenseManagerBot" target="_blank" rel="noopener" class="btn btn-buy wa-link">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+                        Buy Now
                     </a>
                 </div>
 
-                <!-- Pro (Popular) -->
-                <div class="pricing-card popular" data-plan="professional">
-                    <span class="pricing-badge">🔥 Most Popular</span>
-                    <div class="package-icon">🚀</div>
-                    <h3>Professional</h3>
-                    <p class="package-sub">Best for heavy creator</p>
-                    <div class="price" data-bdt="20500">
-                        <span class="price-number">20500</span> <span class="price-currency">৳</span>
+                <!-- Starter -->
+                <div class="pricing-card" data-plan="starter" data-name="Starter Package" data-days="30" data-price="20">
+                    <div class="package-icon">🌟</div>
+                    <h3>Starter Package</h3>
+                    <p class="package-sub">For individuals &amp; small creators</p>
+                    <div class="price" data-usd="20">
+                        <span class="price-number">20</span> <span class="price-currency">USDT</span>
                     </div>
-                    <p class="price-note">One‑time payment</p>
+                    <p class="price-note">One‑time payment · 30 Days validity</p>
                     <div class="divider"></div>
                     <ul class="features-list">
-                        <li><span class="check">✔</span> 6 Month Validity</li>
+                        <li><span class="check">✔</span> 1 Months Validity</li>
+                        <li><span class="check">✔</span> Unlimited Browser Profiles</li>
+                        <li><span class="check">✔</span> Full Automation Support</li>
+                        <li><span class="check">✔</span> Fingerprint Protection</li>
+                        <li><span class="check">✔</span> Proxy Manager</li>
+                    </ul>
+                    <a href="https://t.me/MasterMindLicenseManagerBot" target="_blank" rel="noopener" class="btn btn-buy wa-link">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+                        Buy Now
+                    </a>
+                </div>
+
+                <!-- Creator -->
+                <div class="pricing-card" data-plan="creator" data-name="Creator Package" data-days="90" data-price="50">
+                    <div class="package-icon">🎨</div>
+                    <h3>Creator Package</h3>
+                    <p class="package-sub">Best for growing creators</p>
+                    <div class="price" data-usd="50">
+                        <span class="price-number">50</span> <span class="price-currency">USDT</span>
+                    </div>
+                    <p class="price-note">One‑time payment · 90 Days validity</p>
+                    <div class="divider"></div>
+                    <ul class="features-list">
+                        <li><span class="check">✔</span> 9 Months Validity</li>
                         <li><span class="check">✔</span> Unlimited Browser Profiles</li>
                         <li><span class="check">✔</span> Full Automation Support</li>
                         <li><span class="check">✔</span> Automation API Access</li>
                         <li><span class="check">✔</span> Custom Fingerprints</li>
                     </ul>
-                    <a href="#" target="_blank" class="btn btn-whatsapp wa-link">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-                        Contact on WhatsApp
+                    <a href="https://t.me/MasterMindLicenseManagerBot" target="_blank" rel="noopener" class="btn btn-buy wa-link">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+                        Buy Now
                     </a>
                 </div>
 
-                <!-- EnterPrice -->
-                <div class="pricing-card" data-plan="enterprice">
-                    <div class="package-icon">👑</div>
-                    <h3>EnterPrice</h3>
-                    <p class="package-sub">Best for agencies</p>
-                    <div class="price" data-bdt="40000">
-                        <span class="price-number">40000</span> <span class="price-currency">৳</span>
+                <!-- Professional (Popular) -->
+                <div class="pricing-card popular" data-plan="professional" data-name="Professional Package" data-days="180" data-price="90">
+                    <span class="pricing-badge">🔥 Most Popular</span>
+                    <div class="package-icon">🚀</div>
+                    <h3>Professional Package</h3>
+                    <p class="package-sub">Best for heavy creators</p>
+                    <div class="price" data-usd="90">
+                        <span class="price-number">90</span> <span class="price-currency">USDT</span>
                     </div>
-                    <p class="price-note">One‑time payment</p>
+                    <p class="price-note">One‑time payment · 180 Days validity</p>
                     <div class="divider"></div>
                     <ul class="features-list">
-                        <li><span class="check">✔</span> 12 Month Validity</li>
+                        <li><span class="check">✔</span> 6 Months Validity</li>
+                        <li><span class="check">✔</span> Unlimited Browser Profiles</li>
+                        <li><span class="check">✔</span> Full Automation Support</li>
+                        <li><span class="check">✔</span> Automation API Access</li>
+                        <li><span class="check">✔</span> Custom Fingerprints</li>
+                    </ul>
+                    <a href="https://t.me/MasterMindLicenseManagerBot" target="_blank" rel="noopener" class="btn btn-buy wa-link">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+                        Buy Now
+                    </a>
+                </div>
+
+                <!-- Business Suite -->
+                <div class="pricing-card" data-plan="business" data-name="Business Suite" data-days="270" data-price="130">
+                    <div class="package-icon">💼</div>
+                    <h3>Business Suite</h3>
+                    <p class="package-sub">For teams &amp; agencies</p>
+                    <div class="price" data-usd="130">
+                        <span class="price-number">130</span> <span class="price-currency">USDT</span>
+                    </div>
+                    <p class="price-note">One‑time payment · 270 Days validity</p>
+                    <div class="divider"></div>
+                    <ul class="features-list">
+                        <li><span class="check">✔</span> 9 Months Validity</li>
                         <li><span class="check">✔</span> Unlimited Browser Profiles</li>
                         <li><span class="check">✔</span> Full Automation Support</li>
                         <li><span class="check">✔</span> Premium Supports</li>
                         <li><span class="check">✔</span> Early Access to Features</li>
                     </ul>
-                    <a href="#" target="_blank" class="btn btn-whatsapp wa-link">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-                        Contact on WhatsApp
+                    <a href="https://t.me/MasterMindLicenseManagerBot" target="_blank" rel="noopener" class="btn btn-buy wa-link">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+                        Buy Now
+                    </a>
+                </div>
+
+                <!-- Elite Partner -->
+                <div class="pricing-card" data-plan="elite" data-name="Elite Partner" data-days="365" data-price="170">
+                    <div class="package-icon">👑</div>
+                    <h3>Elite Partner</h3>
+                    <p class="package-sub">Best for full‑time professionals</p>
+                    <div class="price" data-usd="170">
+                        <span class="price-number">170</span> <span class="price-currency">USDT</span>
+                    </div>
+                    <p class="price-note">One‑time payment · 365 Days validity</p>
+                    <div class="divider"></div>
+                    <ul class="features-list">
+                        <li><span class="check">✔</span> 1 Years Validity</li>
+                        <li><span class="check">✔</span> Unlimited Browser Profiles</li>
+                        <li><span class="check">✔</span> Full Automation Support</li>
+                        <li><span class="check">✔</span> Premium Supports</li>
+                        <li><span class="check">✔</span> Early Access to Features</li>
+                    </ul>
+                    <a href="https://t.me/MasterMindLicenseManagerBot" target="_blank" rel="noopener" class="btn btn-buy wa-link">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+                        Buy Now
                     </a>
                 </div>
 
@@ -2213,20 +2883,56 @@
                     <p>Download the latest version for your platform and start managing unlimited profiles today.</p>
                 </div>
                 <div class="download-grid">
+                    <!-- Android -->
+                    <div class="download-card">
+                        <div class="os-icon">
+                            <i class="fa-brands fa-android"></i>
+                            <span class="version-badge">v3.3.0</span>
+                        </div>
+                        <h4>Android</h4>
+                        <p class="os-version">Android 10+ • Universal APK</p>
+                        <div class="dl-buttons">
+                            <a href="https://github.com/Munna-Soft/AntiDetectBrowser/releases/latest/download/AutoGuard-Android.apk" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                                <i class="fas fa-download"></i> Download APK
+                            </a>
+                            <a href="https://github.com/Munna-Soft/AntiDetectBrowser/releases/latest" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+                                <i class="fa-brands fa-github"></i> Release page
+                            </a>
+                        </div>
+                    </div>
+
                     <!-- Windows -->
                     <div class="download-card">
                         <div class="os-icon">
                             <i class="fa-brands fa-windows"></i>
-                            <span class="version-badge">v3.0.0</span>
+                            <span class="version-badge">v3.3.0</span>
                         </div>
                         <h4>Windows</h4>
                         <p class="os-version">Windows 10/11 • 64-bit</p>
                         <div class="dl-buttons">
-                            <a href="https://github.com/Munna-Soft/AntiDetectBrowser/releases/latest/download/AutoGuard_Setup.exe" target="_blank" class="btn btn-primary">
+                            <a href="https://github.com/Munna-Soft/AntiDetectBrowser/releases/latest/download/AutoGuard-Windows.exe" target="_blank" class="btn btn-primary">
                                 <i class="fas fa-download"></i> Installer (.exe)
                             </a>
-                            <a href="https://github.com/Munna-Soft/AntiDetectBrowser/releases/latest/download/AutoGuard_Setup.zip" target="_blank" class="btn btn-outline">
-                                <i class="fas fa-archive"></i> Portable (.zip)
+                            <a href="https://github.com/Munna-Soft/AntiDetectBrowser/releases/latest" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+                                <i class="fa-brands fa-github"></i> Release page
+                            </a>
+                        </div>
+                    </div>
+					
+                    <!-- Linux -->
+                    <div class="download-card">
+                        <div class="os-icon">
+                            <i class="fa-brands fa-linux"></i>
+                            <span class="version-badge">v3.3.0</span>
+                        </div>
+                        <h4>Linux</h4>
+                        <p class="os-version">Debian</p>
+                        <div class="dl-buttons">
+                            <a href="https://github.com/Munna-Soft/AntiDetectBrowser/releases/latest/download/AutoGuard-Linux.deb" target="_blank" class="btn btn-primary">
+                                <i class="fas fa-download"></i> Installer (.deb)
+                            </a>
+                            <a href="https://github.com/Munna-Soft/AntiDetectBrowser/releases/latest" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+                                <i class="fa-brands fa-github"></i> Release page
                             </a>
                         </div>
                     </div>
@@ -2235,39 +2941,21 @@
                     <div class="download-card coming-soon">
                         <div class="os-icon">
                             <i class="fa-brands fa-apple"></i>
-                            <span class="version-badge">v3.0.0</span>
+                            <span class="version-badge">v3.3.0</span>
                         </div>
                         <h4>macOS</h4>
                         <p class="os-version">Apple Silicon + Intel</p>
                         <div class="dl-buttons">
-                            <a href="https://github.com/Munna-Soft/AntiDetectBrowser/releases/latest/download/AutoGuard_Setup.pkg" target="_blank" class="btn btn-primary">
+                            <a href="https://github.com/Munna-Soft/AntiDetectBrowser/releases/latest/download/AutoGuard-macOS.pkg" target="_blank" class="btn btn-primary">
                                 <i class="fas fa-download"></i> Installer (.pkg)
                             </a>
-                            <a href="https://github.com/Munna-Soft/AntiDetectBrowser/releases/latest/download/AutoGuard_Setup.dmg" target="_blank" class="btn btn-outline">
-                                <i class="fas fa-archive"></i> Portable (.dmg)
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- Linux -->
-                    <div class="download-card coming-soon">
-                        <div class="os-icon">
-                            <i class="fa-brands fa-linux"></i>
-                            <span class="version-badge">v3.0.0</span>
-                        </div>
-                        <h4>Linux</h4>
-                        <p class="os-version">AppImage + DEB</p>
-                        <div class="dl-buttons">
-                            <a href="https://github.com/Munna-Soft/AntiDetectBrowser/releases/latest/download/AutoGuard_Setup.AppImage" target="_blank" class="btn btn-primary">
-                                <i class="fas fa-download"></i> AppImage
-                            </a>
-                            <a href="https://github.com/Munna-Soft/AntiDetectBrowser/releases/latest/download/AutoGuard_Setup.deb" target="_blank" class="btn btn-outline">
-                                <i class="fas fa-archive"></i> DEB Package
+                            <a href="https://github.com/Munna-Soft/AntiDetectBrowser/releases/latest" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+                                <i class="fa-brands fa-github"></i> Release page
                             </a>
                         </div>
                     </div>
                 </div>
-                <p class="download-note">🔹 All versions include full features · No cloud uploads · All data stored locally · 3 Days Free trial included</p>
+                <p class="download-note">🔹 All versions include full features · No cloud uploads · All data stored locally · 7 Days Free trial included</p>
             </div>
         </div>
     </section>
@@ -2277,12 +2965,11 @@
         <div class="container footer-container">
             <div class="footer-col">
                 <h4>🛡️ AutoGuard – Self Hosted Anti-Detect Browser for Multi-Accounts Management</h4>
-                <p>Built‑in fingerprint protection, proxy management, auto gmail login automation & synchronizer.</p>
+                <p>Built‑in fingerprint protection, proxy management, auto gmail, facebook login automation & synchronizer.</p>
             </div>
             <div class="footer-col">
                 <h5>Contact</h5>
                 <a href="https://t.me/SpeedXmunna" target="_blank">📧 Telegram</a>
-                <a href="https://activepanel.org" target="_blank">🌐 activepanel.org</a>
             </div>
             <div class="footer-col">
                 <h5>Follow</h5>
@@ -2300,11 +2987,257 @@
         </div>
     </footer>
 
+    <!-- ===== Why Unique Modal ===== -->
+    <div class="unique-modal" id="uniqueModal" role="dialog" aria-modal="true" aria-labelledby="uniqueTitle" aria-hidden="true">
+        <div class="unique-overlay" data-unique-close></div>
+        <div class="unique-dialog">
+            <div class="unique-header">
+                <div class="unique-header-top">
+                    <div>
+                        <span class="unique-eyebrow">Beyond typical anti-detect</span>
+                        <h2 id="uniqueTitle">Why <span>AutoGuard</span> is different</h2>
+                        <p>Most anti-detect tools randomise each fingerprint field in isolation. AutoGuard derives every value from one coherent device archetype, so a profile looks like a real machine rather than a patchwork.</p>
+                    </div>
+                    <button type="button" class="unique-close" data-unique-close aria-label="Close">✕</button>
+                </div>
+                <div class="unique-tabs" role="tablist">
+                    <button type="button" class="unique-tab active" role="tab" aria-selected="true" data-unique-tab="why">🧬 Why Unique</button>
+                    <button type="button" class="unique-tab" role="tab" aria-selected="false" data-unique-tab="compare">⚖️ Compare</button>
+                    <button type="button" class="unique-tab" role="tab" aria-selected="false" data-unique-tab="deep">🔬 Deep Dive</button>
+                </div>
+            </div>
+
+            <div class="unique-body">
+                <!-- Panel: Why Unique -->
+                <div class="unique-panel active" id="uniquePanelWhy" role="tabpanel">
+                    <p class="unique-panel-lead">
+                        Buying an anti-detect browser? Look past the "undetectable" claim and ask two questions:
+                        <strong>is the fingerprint genuinely coherent, and who holds your data?</strong>
+                        AutoGuard answers both differently from the SaaS crowd.
+                    </p>
+                    <div class="unique-card-grid">
+                        <div class="unique-card">
+                            <div class="unique-card-icon">🧬</div>
+                            <h3>Coherent, not random</h3>
+                            <p>OS, User-Agent, GPU, screen, hardware, timezone and language are all drawn from a single real-world archetype. Nothing contradicts anything else.</p>
+                        </div>
+                        <div class="unique-card">
+                            <div class="unique-card-icon">🛡️</div>
+                            <h3>Live coherence meter</h3>
+                            <p>A real-time consistency score while you edit. Break the match between GPU and platform and the meter tells you immediately, before a site does.</p>
+                        </div>
+                        <div class="unique-card">
+                            <div class="unique-card-icon">🌐</div>
+                            <h3>Proxy-aware alignment</h3>
+                            <p>Change a proxy's country and locale, timezone and language re-align to it automatically. No manual bookkeeping per profile.</p>
+                        </div>
+                        <div class="unique-card">
+                            <div class="unique-card-icon">🔐</div>
+                            <h3>TLS / JA3 visibility</h3>
+                            <p>A built-in handshake checker reads the layer JavaScript can never reach, so TLS fingerprints are verified instead of assumed.</p>
+                        </div>
+                        <div class="unique-card">
+                            <div class="unique-card-icon">🧩</div>
+                            <h3>Pluggable stealth engines</h3>
+                            <p>One manager, several backends: CloakBrowser (C++-level patches), genuine Safari WebKit, or Playwright. Pick per profile.</p>
+                        </div>
+                        <div class="unique-card">
+                            <div class="unique-card-icon">🔒</div>
+                            <h3>Self-hosted by design</h3>
+                            <p>Profiles, cookies and proxy passwords stay on your machine, encrypted at rest with AES-256. No cloud account, no vendor lock-in.</p>
+                        </div>
+                    </div>
+                    <div class="unique-cta">
+                        <p>Everything runs locally, offline included.</p>
+                        <div class="unique-cta-buttons">
+                            <a href="#download" class="btn btn-primary" data-unique-close>Download Now</a>
+                            <button type="button" class="btn btn-outline" data-unique-tab-jump="compare">See the comparison →</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel: Compare -->
+                <div class="unique-panel" id="uniquePanelCompare" role="tabpanel">
+                    <p class="unique-panel-lead">
+                        The usual anti-detect stack is a cloud service with a single stealth engine.
+                        Here is how the feature set actually lines up.
+                    </p>
+                    <div class="unique-table-wrap">
+                        <table class="unique-table">
+                            <thead>
+                                <tr>
+                                    <th>Feature</th>
+                                    <th class="unique-us">AutoGuard</th>
+                                    <th>GoLogin</th>
+                                    <th>AdsPower</th>
+                                    <th>Multilogin</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Self-hosted (data stays local)</td>
+                                    <td class="unique-us unique-yes">✓</td>
+                                    <td class="unique-no">✕</td>
+                                    <td class="unique-no">✕</td>
+                                    <td class="unique-no">✕</td>
+                                </tr>
+                                <tr>
+                                    <td>Coherent fingerprint + live meter</td>
+                                    <td class="unique-us unique-yes">✓</td>
+                                    <td class="unique-partial">Partial</td>
+                                    <td class="unique-partial">Partial</td>
+                                    <td class="unique-yes">✓</td>
+                                </tr>
+                                <tr>
+                                    <td>TLS / JA3 check</td>
+                                    <td class="unique-us unique-yes">✓</td>
+                                    <td class="unique-no">✕</td>
+                                    <td class="unique-no">✕</td>
+                                    <td class="unique-partial">Partial</td>
+                                </tr>
+                                <tr>
+                                    <td>Multiple pluggable engines</td>
+                                    <td class="unique-us unique-yes">✓</td>
+                                    <td class="unique-no">✕</td>
+                                    <td class="unique-no">✕</td>
+                                    <td class="unique-no">✕</td>
+                                </tr>
+                                <tr>
+                                    <td>Genuine Safari WebKit</td>
+                                    <td class="unique-us unique-yes">✓</td>
+                                    <td class="unique-no">✕</td>
+                                    <td class="unique-no">✕</td>
+                                    <td class="unique-no">✕</td>
+                                </tr>
+                                <tr>
+                                    <td>Bulk create (1000+ profiles)</td>
+                                    <td class="unique-us unique-yes">✓</td>
+                                    <td class="unique-yes">✓</td>
+                                    <td class="unique-yes">✓</td>
+                                    <td class="unique-yes">✓</td>
+                                </tr>
+                                <tr>
+                                    <td>Import from competitors</td>
+                                    <td class="unique-us unique-yes">✓</td>
+                                    <td class="unique-yes">✓</td>
+                                    <td class="unique-yes">✓</td>
+                                    <td class="unique-yes">✓</td>
+                                </tr>
+                                <tr>
+                                    <td>Android app</td>
+                                    <td class="unique-us unique-yes">✓</td>
+                                    <td class="unique-no">✕</td>
+                                    <td class="unique-no">✕</td>
+                                    <td class="unique-no">✕</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="unique-note">
+                        <strong>Note:</strong> Comparison reflects publicly documented features at time of writing. Verify current plans with each vendor.
+                    </div>
+                    <div class="unique-cta">
+                        <p>300+ profiles by hand is not a workflow.</p>
+                        <div class="unique-cta-buttons">
+                            <a href="#download" class="btn btn-primary" data-unique-close>Download Now</a>
+                            <button type="button" class="btn btn-outline" data-unique-tab-jump="deep">Read the deep dive →</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel: Deep Dive -->
+                <div class="unique-panel" id="uniquePanelDeep" role="tabpanel">
+                    <p class="unique-panel-lead">
+                        The difference is <strong>consistency over randomisation</strong>. A profile whose every surface agrees survives the checks anti-bot systems actually run.
+                    </p>
+
+                    <h3 class="unique-subhead">🎭 The randomisation trap</h3>
+                    <div class="unique-table-wrap">
+                        <table class="unique-table">
+                            <thead>
+                                <tr>
+                                    <th>Field</th>
+                                    <th>Profile A</th>
+                                    <th>Profile B</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>User-Agent</td><td>Windows 11, Chrome 131</td><td>Windows 11, Chrome 131</td></tr>
+                                <tr><td>navigator.platform</td><td>Win32</td><td class="unique-partial">MacIntel ✕</td></tr>
+                                <tr><td>GPU renderer</td><td>ANGLE (NVIDIA RTX 3060)</td><td class="unique-partial">Apple M1 ✕</td></tr>
+                                <tr><td>Timezone</td><td>Asia/Dhaka</td><td class="unique-partial">America/New_York ✕</td></tr>
+                                <tr><td>Screen</td><td>1920×1080</td><td class="unique-partial">2560×1600 ✕</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="unique-panel-lead" style="margin-top: 14px;">
+                        Every Profile B value is valid in isolation. Together they are impossible: no laptop ships a Windows UA, an Apple GPU and a 2560×1600 screen at once. Cloudflare, DataDome and reCAPTCHA v3 look for exactly this mismatch.
+                    </p>
+
+                    <h3 class="unique-subhead">🔌 Three engines, one manager</h3>
+                    <div class="unique-table-wrap">
+                        <table class="unique-table">
+                            <thead>
+                                <tr><th>Engine</th><th>Strength</th><th>When to use it</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>CloakBrowser ⭐</td>
+                                    <td>Patched Chromium, C++-level fingerprint / TLS / CDP patches</td>
+                                    <td>Maximum protection against Cloudflare / DataDome grade checks</td>
+                                </tr>
+                                <tr>
+                                    <td>Safari (real WebKit) ⭐</td>
+                                    <td>Genuine WebKit, not Chromium with a Safari UA</td>
+                                    <td>Safari identities: no window.chrome, no Client Hints</td>
+                                </tr>
+                                <tr>
+                                    <td>Playwright</td>
+                                    <td>Stock Chromium plus injected stealth script</td>
+                                    <td>Fast testing and the always-available baseline</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3 class="unique-subhead">📦 Built for scale</h3>
+                    <ul class="unique-list">
+                        <li><strong>Bulk create</strong> thousands of coherent profiles with mixed OS, country and browser.</li>
+                        <li><strong>Bulk edit</strong> applies one change across hundreds of profiles, coherently and atomically.</li>
+                        <li><strong>Warm-up and scheduling</strong> age new accounts with human-paced browsing, on presets for your vertical.</li>
+                        <li><strong>Health overview</strong> shows coherence, proxy status and trust grade per profile at a glance.</li>
+                        <li><strong>Automation</strong> covers batch Gmail / Facebook login, a profile synchronizer and TOTP support.</li>
+                        <li><strong>Encrypted vault</strong> keeps proxy passwords encrypted at rest.</li>
+                    </ul>
+
+                    <h3 class="unique-subhead">🔒 The real differentiator</h3>
+                    <ul class="unique-list">
+                        <li><strong>Local storage</strong>: profiles, sessions and credentials live in your own files.</li>
+                        <li><strong>No account lock-out</strong>: a vendor outage or billing lapse cannot reach your data.</li>
+                        <li><strong>Works offline</strong>: the desktop app runs without a cloud round-trip.</li>
+                    </ul>
+
+                    <div class="unique-note">
+                        <strong>Responsible use:</strong> AutoGuard is built for legitimate multi-account management such as agency ad accounts, QA and ad verification, automation development and privacy research. Do not use it for fraud, spam or violating a site's terms of service.
+                    </div>
+
+                    <div class="unique-cta">
+                        <p>Try it on your own machine.</p>
+                        <div class="unique-cta-buttons">
+                            <a href="#download" class="btn btn-primary" data-unique-close>Download Now</a>
+                            <button type="button" class="btn btn-outline" data-unique-tab-jump="why">← Back to why it's unique</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script>
         // ============================================================
         // 🔧 CONFIGURATION – change only this value to update all prices
         // ============================================================
-        const CONVERSION_RATE = 125; // 1 USDT = 125 BDT
+        const CONVERSION_RATE = 135; // 1 USDT = 125 BDT
 
         // ============================================================
 
@@ -2386,6 +3319,7 @@
             rateHint.textContent = `(1 USDT = ${CONVERSION_RATE} ৳)`;
 
             const priceElements = document.querySelectorAll('.pricing-card .price');
+            const BOT_URL = 'https://t.me/MasterMindLicenseManagerBot';
 
             function formatNumber(num) {
                 if (Number.isInteger(num)) return num.toString();
@@ -2402,60 +3336,28 @@
                 }
 
                 priceElements.forEach(el => {
-                    const bdtValue = parseFloat(el.getAttribute('data-bdt'));
+                    const usdValue = parseFloat(el.getAttribute('data-usd'));
                     const numberSpan = el.querySelector('.price-number');
                     const currencySpan = el.querySelector('.price-currency');
 
                     if (showBDT) {
-                        numberSpan.textContent = formatNumber(bdtValue);
+                        numberSpan.textContent = formatNumber(usdValue * CONVERSION_RATE);
                         currencySpan.textContent = '৳';
                     } else {
-                        const usdtValue = bdtValue / CONVERSION_RATE;
-                        numberSpan.textContent = formatNumber(usdtValue);
+                        numberSpan.textContent = formatNumber(usdValue);
                         currencySpan.textContent = 'USDT';
                     }
                 });
 
-                // Update WhatsApp links
-                const waLinks = document.querySelectorAll('.wa-link');
-                const phone = '8801968629792';
-                waLinks.forEach(link => {
-                    const card = link.closest('.pricing-card');
-                    if (!card) return;
-                    const plan = card.getAttribute('data-plan');
-                    let planName, bdtPrice;
-                    if (plan === 'starter') {
-                        planName = 'Starter';
-                        bdtPrice = 3500;
-                    } else if (plan === 'professional') {
-                        planName = 'Professional';
-                        bdtPrice = 20500;
-                    } else if (plan === 'enterprice') {
-                        planName = 'EnterPrice';
-                        bdtPrice = 40000;
-                    } else {
-                        return;
-                    }
-
-                    const usdtPrice = bdtPrice / CONVERSION_RATE;
-                    const displayPrice = showBDT ? bdtPrice : usdtPrice;
-                    const displayCurrency = showBDT ? 'BDT' : 'USDT';
-                    const otherCurrency = showBDT ? 'USDT' : 'BDT';
-                    const otherPrice = showBDT ? usdtPrice : bdtPrice;
-
-                    const formattedDisplay = typeof displayPrice === 'number' ? formatNumber(displayPrice) :
-                    displayPrice;
-                    const formattedOther = typeof otherPrice === 'number' ? formatNumber(otherPrice) : otherPrice;
-
-                    const msg =
-                        `I am interested in getting the ${planName} package of AutoGuard anti-detect browser. The price is ${formattedDisplay} ${displayCurrency} ( ${formattedOther} ${otherCurrency} ). I want to know the details.`;
-                    link.href = `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
+                // Every plan button opens the Telegram license bot.
+                document.querySelectorAll('.pricing-card .wa-link').forEach(link => {
+                    link.href = BOT_URL;
                 });
             }
 
-            // Set initial state: checkbox checked = BDT
-            currencyToggle.checked = true;
-            updatePrices(true);
+            // Default: USDT. The user flips the toggle to see BDT.
+            currencyToggle.checked = false;
+            updatePrices(false);
 
             currencyToggle.addEventListener('change', function() {
                 updatePrices(this.checked);
@@ -2464,6 +3366,109 @@
             console.log('🛡️ AutoGuard – Advanced Anti-Detect Browser');
             console.log(`💰 Conversion rate: 1 USDT = ${CONVERSION_RATE} BDT`);
         });
+
+        // ============================================================
+        // ✨ Why Unique modal
+        // ============================================================
+        (function () {
+            const modal = document.getElementById('uniqueModal');
+            if (!modal) return;
+
+            const dialog = modal.querySelector('.unique-dialog');
+            const tabs = Array.from(modal.querySelectorAll('.unique-tab'));
+            const panels = Array.from(modal.querySelectorAll('.unique-panel'));
+            const FOCUSABLE = 'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])';
+            let lastFocused = null;
+
+            function showPanel(name) {
+                tabs.forEach(function (tab) {
+                    const on = tab.dataset.uniqueTab === name;
+                    tab.classList.toggle('active', on);
+                    tab.setAttribute('aria-selected', on ? 'true' : 'false');
+                });
+                panels.forEach(function (panel) {
+                    panel.classList.toggle('active', panel.id === 'uniquePanel' + name.charAt(0).toUpperCase() + name.slice(1));
+                });
+                const body = modal.querySelector('.unique-body');
+                if (body) body.scrollTop = 0;
+            }
+
+            function openModal() {
+                lastFocused = document.activeElement;
+                modal.classList.add('is-open');
+                modal.setAttribute('aria-hidden', 'false');
+                document.body.classList.add('modal-open');
+                const closeBtn = modal.querySelector('.unique-close');
+                if (closeBtn) setTimeout(function () { closeBtn.focus(); }, 30);
+            }
+
+            function closeModal() {
+                if (!modal.classList.contains('is-open')) return;
+                modal.classList.remove('is-open');
+                modal.setAttribute('aria-hidden', 'true');
+                document.body.classList.remove('modal-open');
+                if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+                lastFocused = null;
+            }
+
+            // Openers
+            document.querySelectorAll('[data-unique-open]').forEach(function (btn) {
+                btn.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    openModal();
+                });
+            });
+
+            // Closers (overlay, X, CTA download links)
+            modal.querySelectorAll('[data-unique-close]').forEach(function (el) {
+                el.addEventListener('click', function () {
+                    closeModal();
+                });
+            });
+
+            // Tab switching
+            tabs.forEach(function (tab) {
+                tab.addEventListener('click', function () {
+                    showPanel(tab.dataset.uniqueTab);
+                });
+            });
+
+            // Cross-panel jump buttons
+            modal.querySelectorAll('[data-unique-tab-jump]').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    showPanel(btn.dataset.uniqueTabJump);
+                });
+            });
+
+            // Esc to close + focus trap
+            document.addEventListener('keydown', function (e) {
+                if (!modal.classList.contains('is-open')) return;
+
+                if (e.key === 'Escape') {
+                    e.preventDefault();
+                    closeModal();
+                    return;
+                }
+
+                if (e.key !== 'Tab') return;
+
+                const items = Array.from(dialog.querySelectorAll(FOCUSABLE)).filter(function (el) {
+                    return el.offsetParent !== null;
+                });
+                if (!items.length) return;
+
+                const first = items[0];
+                const last = items[items.length - 1];
+
+                if (e.shiftKey && document.activeElement === first) {
+                    e.preventDefault();
+                    last.focus();
+                } else if (!e.shiftKey && document.activeElement === last) {
+                    e.preventDefault();
+                    first.focus();
+                }
+            });
+        })();
     </script>
 </body>
 </html>
